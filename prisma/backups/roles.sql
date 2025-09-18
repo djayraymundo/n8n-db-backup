@@ -1,5 +1,5 @@
 
-\restrict HD3daw9qZMOHSxDSsWyfB8ytN0ksguZ7jSpmy7rD4qeYcg1AEtTTWnXmwrXrjwv
+\restrict ysfsrzHy7U3U5np0zhNTNafYMZxh5h2NKU46wrCi7uc27cVYpVad9kUxulv3eoS
 
 SET default_transaction_read_only = off;
 
@@ -12,6 +12,6 @@ ALTER ROLE "authenticated" SET "statement_timeout" TO '8s';
 
 ALTER ROLE "authenticator" SET "statement_timeout" TO '8s';
 
-\unrestrict HD3daw9qZMOHSxDSsWyfB8ytN0ksguZ7jSpmy7rD4qeYcg1AEtTTWnXmwrXrjwv
+\unrestrict ysfsrzHy7U3U5np0zhNTNafYMZxh5h2NKU46wrCi7uc27cVYpVad9kUxulv3eoS
 
 RESET ALL;
