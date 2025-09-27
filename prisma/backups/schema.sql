@@ -127,38 +127,37 @@ CREATE TABLE IF NOT EXISTS "public"."credentials_entity" (
 ALTER TABLE "public"."credentials_entity" OWNER TO "postgres";
 
 
-CREATE TABLE IF NOT EXISTS "public"."data_store" (
+CREATE TABLE IF NOT EXISTS "public"."data_table" (
     "id" character varying(36) NOT NULL,
     "name" character varying(128) NOT NULL,
     "projectId" character varying(36) NOT NULL,
-    "sizeBytes" integer DEFAULT 0 NOT NULL,
     "createdAt" timestamp(3) with time zone DEFAULT CURRENT_TIMESTAMP(3) NOT NULL,
     "updatedAt" timestamp(3) with time zone DEFAULT CURRENT_TIMESTAMP(3) NOT NULL
 );
 
 
-ALTER TABLE "public"."data_store" OWNER TO "postgres";
+ALTER TABLE "public"."data_table" OWNER TO "postgres";
 
 
-CREATE TABLE IF NOT EXISTS "public"."data_store_column" (
+CREATE TABLE IF NOT EXISTS "public"."data_table_column" (
     "id" character varying(36) NOT NULL,
     "name" character varying(128) NOT NULL,
     "type" character varying(32) NOT NULL,
     "index" integer NOT NULL,
-    "dataStoreId" character varying(36) NOT NULL,
+    "dataTableId" character varying(36) NOT NULL,
     "createdAt" timestamp(3) with time zone DEFAULT CURRENT_TIMESTAMP(3) NOT NULL,
     "updatedAt" timestamp(3) with time zone DEFAULT CURRENT_TIMESTAMP(3) NOT NULL
 );
 
 
-ALTER TABLE "public"."data_store_column" OWNER TO "postgres";
+ALTER TABLE "public"."data_table_column" OWNER TO "postgres";
 
 
-COMMENT ON COLUMN "public"."data_store_column"."type" IS 'Expected: string, number, boolean, or date (not enforced as a constraint)';
+COMMENT ON COLUMN "public"."data_table_column"."type" IS 'Expected: string, number, boolean, or date (not enforced as a constraint)';
 
 
 
-COMMENT ON COLUMN "public"."data_store_column"."index" IS 'Column order, starting from 0 (0 = first column)';
+COMMENT ON COLUMN "public"."data_table_column"."index" IS 'Column order, starting from 0 (0 = first column)';
 
 
 
@@ -643,7 +642,6 @@ CREATE TABLE IF NOT EXISTS "public"."user" (
     "mfaEnabled" boolean DEFAULT false NOT NULL,
     "mfaSecret" "text",
     "mfaRecoveryCodes" "text",
-    "role" "text" NOT NULL,
     "lastActiveAt" "date",
     "roleSlug" character varying(128) DEFAULT 'global:member'::character varying NOT NULL
 );
@@ -812,13 +810,13 @@ ALTER TABLE ONLY "public"."shared_workflow"
 
 
 
-ALTER TABLE ONLY "public"."data_store"
-    ADD CONSTRAINT "PK_61b58bd1a704026d686b73754a6" PRIMARY KEY ("id");
-
-
-
 ALTER TABLE ONLY "public"."folder"
     ADD CONSTRAINT "PK_6278a41a706740c94c02e288df8" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."data_table_column"
+    ADD CONSTRAINT "PK_673cb121ee4a8a5e27850c72c51" PRIMARY KEY ("id");
 
 
 
@@ -829,11 +827,6 @@ ALTER TABLE ONLY "public"."annotation_tag_entity"
 
 ALTER TABLE ONLY "public"."execution_annotations"
     ADD CONSTRAINT "PK_7afcf93ffa20c4252869a7c6a23" PRIMARY KEY ("id");
-
-
-
-ALTER TABLE ONLY "public"."data_store_column"
-    ADD CONSTRAINT "PK_7b8f3cd531df59e02f76ac22d58" PRIMARY KEY ("id");
 
 
 
@@ -897,6 +890,11 @@ ALTER TABLE ONLY "public"."settings"
 
 
 
+ALTER TABLE ONLY "public"."data_table"
+    ADD CONSTRAINT "PK_e226d0001b9e6097cbfe70617cb" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."user"
     ADD CONSTRAINT "PK_ea8f538c94b6e352418254ed6474a81f" PRIMARY KEY ("id");
 
@@ -917,13 +915,13 @@ ALTER TABLE ONLY "public"."role_scope"
 
 
 
-ALTER TABLE ONLY "public"."data_store"
-    ADD CONSTRAINT "UQ_154eca2aa6150c70bd476c6fb72" UNIQUE ("projectId", "name");
+ALTER TABLE ONLY "public"."data_table_column"
+    ADD CONSTRAINT "UQ_8082ec4890f892f0bc77473a123" UNIQUE ("dataTableId", "name");
 
 
 
-ALTER TABLE ONLY "public"."data_store_column"
-    ADD CONSTRAINT "UQ_26a8273615fe6292e4ee2c0155f" UNIQUE ("dataStoreId", "name");
+ALTER TABLE ONLY "public"."data_table"
+    ADD CONSTRAINT "UQ_b23096ef747281ac944d28e8b0d" UNIQUE ("projectId", "name");
 
 
 
@@ -1113,11 +1111,6 @@ ALTER TABLE ONLY "public"."processed_data"
 
 
 
-ALTER TABLE ONLY "public"."data_store_column"
-    ADD CONSTRAINT "FK_07172caded772d9c9d1a96d8317" FOREIGN KEY ("dataStoreId") REFERENCES "public"."data_store"("id") ON DELETE CASCADE;
-
-
-
 ALTER TABLE ONLY "public"."insights_metadata"
     ADD CONSTRAINT "FK_1d8ab99d5861c9388d2dc1cf733" FOREIGN KEY ("workflowId") REFERENCES "public"."workflow_entity"("id") ON DELETE SET NULL;
 
@@ -1168,11 +1161,6 @@ ALTER TABLE ONLY "public"."installed_nodes"
 
 
 
-ALTER TABLE ONLY "public"."data_store"
-    ADD CONSTRAINT "FK_74fdb2d31889a91da14bb711b35" FOREIGN KEY ("projectId") REFERENCES "public"."project"("id") ON DELETE CASCADE;
-
-
-
 ALTER TABLE ONLY "public"."folder"
     ADD CONSTRAINT "FK_804ea52f6729e3940498bd54d78" FOREIGN KEY ("parentFolderId") REFERENCES "public"."folder"("id") ON DELETE CASCADE;
 
@@ -1185,6 +1173,11 @@ ALTER TABLE ONLY "public"."shared_credentials"
 
 ALTER TABLE ONLY "public"."test_case_execution"
     ADD CONSTRAINT "FK_8e4b4774db42f1e6dda3452b2af" FOREIGN KEY ("testRunId") REFERENCES "public"."test_run"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."data_table_column"
+    ADD CONSTRAINT "FK_930b6e8faaf88294cef23484160" FOREIGN KEY ("dataTableId") REFERENCES "public"."data_table"("id") ON DELETE CASCADE;
 
 
 
@@ -1215,6 +1208,16 @@ ALTER TABLE ONLY "public"."folder"
 
 ALTER TABLE ONLY "public"."execution_annotation_tags"
     ADD CONSTRAINT "FK_c1519757391996eb06064f0e7c8" FOREIGN KEY ("annotationId") REFERENCES "public"."execution_annotations"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."data_table"
+    ADD CONSTRAINT "FK_c2a794257dee48af7c9abf681de" FOREIGN KEY ("projectId") REFERENCES "public"."project"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."project_relation"
+    ADD CONSTRAINT "FK_c6b99592dc96b0d836d7a21db91" FOREIGN KEY ("role") REFERENCES "public"."role"("slug");
 
 
 
@@ -1505,15 +1508,15 @@ GRANT ALL ON TABLE "public"."credentials_entity" TO "service_role";
 
 
 
-GRANT ALL ON TABLE "public"."data_store" TO "anon";
-GRANT ALL ON TABLE "public"."data_store" TO "authenticated";
-GRANT ALL ON TABLE "public"."data_store" TO "service_role";
+GRANT ALL ON TABLE "public"."data_table" TO "anon";
+GRANT ALL ON TABLE "public"."data_table" TO "authenticated";
+GRANT ALL ON TABLE "public"."data_table" TO "service_role";
 
 
 
-GRANT ALL ON TABLE "public"."data_store_column" TO "anon";
-GRANT ALL ON TABLE "public"."data_store_column" TO "authenticated";
-GRANT ALL ON TABLE "public"."data_store_column" TO "service_role";
+GRANT ALL ON TABLE "public"."data_table_column" TO "anon";
+GRANT ALL ON TABLE "public"."data_table_column" TO "authenticated";
+GRANT ALL ON TABLE "public"."data_table_column" TO "service_role";
 
 
 
