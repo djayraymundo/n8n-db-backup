@@ -488,7 +488,9 @@ CREATE TABLE IF NOT EXISTS "public"."role" (
     "displayName" "text",
     "description" "text",
     "roleType" "text",
-    "systemRole" boolean DEFAULT false NOT NULL
+    "systemRole" boolean DEFAULT false NOT NULL,
+    "createdAt" timestamp(3) with time zone DEFAULT CURRENT_TIMESTAMP(3) NOT NULL,
+    "updatedAt" timestamp(3) with time zone DEFAULT CURRENT_TIMESTAMP(3) NOT NULL
 );
 
 
@@ -657,7 +659,8 @@ CREATE TABLE IF NOT EXISTS "public"."user_api_keys" (
     "apiKey" character varying NOT NULL,
     "createdAt" timestamp(3) with time zone DEFAULT CURRENT_TIMESTAMP(3) NOT NULL,
     "updatedAt" timestamp(3) with time zone DEFAULT CURRENT_TIMESTAMP(3) NOT NULL,
-    "scopes" json
+    "scopes" json,
+    "audience" character varying DEFAULT 'public-api'::character varying NOT NULL
 );
 
 
@@ -668,7 +671,8 @@ CREATE TABLE IF NOT EXISTS "public"."variables" (
     "key" character varying(50) NOT NULL,
     "type" character varying(50) DEFAULT 'string'::character varying NOT NULL,
     "value" character varying(255),
-    "id" character varying(36) NOT NULL
+    "id" character varying(36) NOT NULL,
+    "projectId" character varying(36)
 );
 
 
@@ -976,11 +980,6 @@ ALTER TABLE ONLY "public"."tag_entity"
 
 
 ALTER TABLE ONLY "public"."variables"
-    ADD CONSTRAINT "variables_key_key" UNIQUE ("key");
-
-
-
-ALTER TABLE ONLY "public"."variables"
     ADD CONSTRAINT "variables_pkey" PRIMARY KEY ("id");
 
 
@@ -1098,11 +1097,27 @@ CREATE UNIQUE INDEX "pk_tag_entity_id" ON "public"."tag_entity" USING "btree" ("
 
 
 
-CREATE UNIQUE INDEX "pk_variables_id" ON "public"."variables" USING "btree" ("id");
-
-
-
 CREATE UNIQUE INDEX "pk_workflow_entity_id" ON "public"."workflow_entity" USING "btree" ("id");
+
+
+
+CREATE INDEX "project_relation_role_idx" ON "public"."project_relation" USING "btree" ("role");
+
+
+
+CREATE INDEX "project_relation_role_project_idx" ON "public"."project_relation" USING "btree" ("projectId", "role");
+
+
+
+CREATE INDEX "user_role_idx" ON "public"."user" USING "btree" ("roleSlug");
+
+
+
+CREATE UNIQUE INDEX "variables_global_key_unique" ON "public"."variables" USING "btree" ("key") WHERE ("projectId" IS NULL);
+
+
+
+CREATE UNIQUE INDEX "variables_project_key_unique" ON "public"."variables" USING "btree" ("projectId", "key") WHERE ("projectId" IS NOT NULL);
 
 
 
@@ -1133,6 +1148,11 @@ ALTER TABLE ONLY "public"."execution_metadata"
 
 ALTER TABLE ONLY "public"."shared_credentials"
     ADD CONSTRAINT "FK_416f66fc846c7c442970c094ccf" FOREIGN KEY ("credentialsId") REFERENCES "public"."credentials_entity"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."variables"
+    ADD CONSTRAINT "FK_42f6c766f9f9d2edcc15bdd6e9b" FOREIGN KEY ("projectId") REFERENCES "public"."project"("id") ON DELETE CASCADE;
 
 
 

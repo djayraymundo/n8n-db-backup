@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict 5OPnKRIkFNs32yg1YhmgpB6TfZ1NPTl9hZmOtOWghP9OlJ3ehlp4uEWbCTH3QzB
+-- \restrict fikXhYTpKQAQCZZ6YzgctcfeES5jZBgbTkwMm1u7FKudzLu8GdgqWRSInk1HzMe
 
 -- Dumped from database version 17.4
 -- Dumped by pg_dump version 17.6
@@ -177,18 +177,18 @@ COPY "public"."annotation_tag_entity" ("id", "name", "createdAt", "updatedAt") F
 -- Data for Name: role; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY "public"."role" ("slug", "displayName", "description", "roleType", "systemRole") FROM stdin;
-global:owner	Owner	Owner	global	t
-global:admin	Admin	Admin	global	t
-global:member	Member	Member	global	t
-project:admin	Project Admin	Project Admin	project	t
-project:personalOwner	Project Owner	Project Owner	project	t
-project:editor	Project Editor	Project Editor	project	t
-project:viewer	Project Viewer	Project Viewer	project	t
-credential:owner	Credential Owner	Credential Owner	credential	t
-credential:user	Credential User	Credential User	credential	t
-workflow:owner	Workflow Owner	Workflow Owner	workflow	t
-workflow:editor	Workflow Editor	Workflow Editor	workflow	t
+COPY "public"."role" ("slug", "displayName", "description", "roleType", "systemRole", "createdAt", "updatedAt") FROM stdin;
+global:owner	Owner	Owner	global	t	2025-10-15 04:47:47.385+00	2025-10-15 04:47:47.385+00
+global:admin	Admin	Admin	global	t	2025-10-15 04:47:47.385+00	2025-10-15 04:47:47.385+00
+global:member	Member	Member	global	t	2025-10-15 04:47:47.385+00	2025-10-15 04:47:47.385+00
+project:admin	Project Admin	Project Admin	project	t	2025-10-15 04:47:47.385+00	2025-10-15 04:47:47.385+00
+project:personalOwner	Project Owner	Project Owner	project	t	2025-10-15 04:47:47.385+00	2025-10-15 04:47:47.385+00
+project:editor	Project Editor	Project Editor	project	t	2025-10-15 04:47:47.385+00	2025-10-15 04:47:47.385+00
+project:viewer	Project Viewer	Project Viewer	project	t	2025-10-15 04:47:47.385+00	2025-10-15 04:47:47.385+00
+credential:owner	Credential Owner	Credential Owner	credential	t	2025-10-15 04:47:47.385+00	2025-10-15 04:47:47.385+00
+credential:user	Credential User	Credential User	credential	t	2025-10-15 04:47:47.385+00	2025-10-15 04:47:47.385+00
+workflow:owner	Workflow Owner	Workflow Owner	workflow	t	2025-10-15 04:47:47.385+00	2025-10-15 04:47:47.385+00
+workflow:editor	Workflow Editor	Workflow Editor	workflow	t	2025-10-15 04:47:47.385+00	2025-10-15 04:47:47.385+00
 \.
 
 
@@ -197,7 +197,7 @@ workflow:editor	Workflow Editor	Workflow Editor	workflow	t
 --
 
 COPY "public"."user" ("id", "email", "firstName", "lastName", "password", "personalizationAnswers", "createdAt", "updatedAt", "settings", "disabled", "mfaEnabled", "mfaSecret", "mfaRecoveryCodes", "lastActiveAt", "roleSlug") FROM stdin;
-b3a11bb1-2ff5-4ff6-8784-ba8a26d0e8ec	djay.raymundo@gmail.com	DJ	Raymundo	$2a$10$9CinutzJVRSGTkGctLzqGeVNHdEUskfKtEQf1aHF20RJCsi8eMeFu	{"version":"v4","personalization_survey_submitted_at":"2025-08-27T21:06:08.374Z","personalization_survey_n8n_version":"1.108.2","automationGoalDevops":["ci-cd","data-syncing","reporting"],"companySize":"personalUser","companyType":"education","role":"it","reportedSource":"youtube"}	2025-08-27 20:35:13.632+00	2025-10-07 02:35:42.083+00	{"userActivated":true,"firstSuccessfulWorkflowId":"MB9RkBgVcdCi2IPG","userActivatedAt":1756396704496,"easyAIWorkflowOnboarded":true,"npsSurvey":{"responded":true,"lastShownAt":1758186061175},"dismissedCallouts":{"preBuiltAgentsCalloutGoogleCalendar":true}}	f	f	\N	\N	2025-10-06	global:owner
+b3a11bb1-2ff5-4ff6-8784-ba8a26d0e8ec	djay.raymundo@gmail.com	DJ	Raymundo	$2a$10$9CinutzJVRSGTkGctLzqGeVNHdEUskfKtEQf1aHF20RJCsi8eMeFu	{"version":"v4","personalization_survey_submitted_at":"2025-08-27T21:06:08.374Z","personalization_survey_n8n_version":"1.108.2","automationGoalDevops":["ci-cd","data-syncing","reporting"],"companySize":"personalUser","companyType":"education","role":"it","reportedSource":"youtube"}	2025-08-27 20:35:13.632+00	2025-10-15 05:22:45.846+00	{"userActivated":true,"firstSuccessfulWorkflowId":"MB9RkBgVcdCi2IPG","userActivatedAt":1756396704496,"easyAIWorkflowOnboarded":true,"npsSurvey":{"responded":true,"lastShownAt":1758186061175},"dismissedCallouts":{"preBuiltAgentsCalloutGoogleCalendar":true}}	f	f	\N	\N	2025-10-15	global:owner
 \.
 
 
@@ -1021,6 +1021,9 @@ COPY "public"."migrations" ("id", "timestamp", "name") FROM stdin;
 96	1750252139170	RemoveOldRoleColumn1750252139170
 97	1753953244168	LinkRoleToProjectRelationTable1753953244168
 98	1754475614602	ReplaceDataStoreTablesWithDataTables1754475614602
+99	1756906557570	AddTimestampsToRoleAndRoleIndexes1756906557570
+100	1758731786132	AddAudienceColumnToApiKeys1758731786132
+101	1758794506893	AddProjectIdToVariableTable1758794506893
 \.
 
 
@@ -1179,6 +1182,17 @@ workflowTags:list	workflowTags:list	\N
 workflowTags:*	workflowTags:*	\N
 role:manage	role:manage	\N
 role:*	role:*	\N
+projectVariable:create	projectVariable:create	\N
+projectVariable:read	projectVariable:read	\N
+projectVariable:update	projectVariable:update	\N
+projectVariable:delete	projectVariable:delete	\N
+projectVariable:list	projectVariable:list	\N
+projectVariable:*	projectVariable:*	\N
+mcp:manage	mcp:manage	\N
+mcp:*	mcp:*	\N
+mcpApiKey:create	mcpApiKey:create	\N
+mcpApiKey:rotate	mcpApiKey:rotate	\N
+mcpApiKey:*	mcpApiKey:*	\N
 \.
 
 
@@ -1485,6 +1499,36 @@ global:admin	folder:update
 global:admin	folder:delete
 global:admin	folder:list
 global:admin	role:manage
+global:owner	projectVariable:create
+global:owner	projectVariable:read
+global:owner	projectVariable:update
+global:owner	projectVariable:delete
+global:owner	projectVariable:list
+global:owner	mcp:manage
+global:owner	mcpApiKey:create
+global:owner	mcpApiKey:rotate
+global:admin	projectVariable:create
+global:admin	projectVariable:read
+global:admin	projectVariable:update
+global:admin	projectVariable:delete
+global:admin	projectVariable:list
+global:admin	mcp:manage
+global:admin	mcpApiKey:create
+global:admin	mcpApiKey:rotate
+global:member	mcpApiKey:create
+global:member	mcpApiKey:rotate
+project:admin	projectVariable:create
+project:admin	projectVariable:read
+project:admin	projectVariable:update
+project:admin	projectVariable:delete
+project:admin	projectVariable:list
+project:editor	projectVariable:create
+project:editor	projectVariable:read
+project:editor	projectVariable:update
+project:editor	projectVariable:delete
+project:editor	projectVariable:list
+project:viewer	projectVariable:read
+project:viewer	projectVariable:list
 \.
 
 
@@ -1500,7 +1544,7 @@ userManagement.authenticationMethod	email	t
 features.sourceControl.sshKeys	{"encryptedPrivateKey":"U2FsdGVkX19j3iVQnCjCXfano+3CI6Le8/p+LODm/tj3tOb95r9vbSPSVnHSWhI9a6AKQidb7RyaFBp2K/SWqktCFfAF/pttcI9j/lWcP6Ay+iNo9TCh3pzqUY/hmRRDq3Fm433+br3QkbkU9hIz0dGhGi8XylgnYbrSMec+H4ck7jwWNGvMFpN7KhrzpHX11+hftJjHCynzu48oWcAxPWOcXd/u36qAGLe2lDZLzEKHQYd/jJ9KN2kRAbxXkDIC57fwVZlFrzqbKuMuWfDrfnyIfoUxBeoAEzOpPzJq0oZBWguHlK5PkJy9jq/oIBlY7VSVzgjHti7qEgkT3tIKCL5JrLTrg3+S6DcphELPe6dhMdgyGxISEZ3nqsknDjNYOffjeuhuiulz+VEBtAf92NwpvPhkvyfiqBFJDfKNSTIYPdWmz6XxiwaVBww7VdKxYSBoxnCz/VZCvdLr9jXaY/2VSUa7aBKlzO5RlV6UvsVJhCKXHn17ewz3bUlJsTjCK57z0cHaGfABYCf2C22Fhnc6uTbPYjkoYoso4OtnZxYpVl+10KcXMqSDo2DXIUdq","publicKey":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA8nqXTnjF3UkEp76cxJwW/SPoIINb2piWg70wPfrnQs n8n deploy key"}	t
 features.sourceControl	{"branchName":"main","keyGeneratorType":"ed25519"}	t
 userManagement.isInstanceOwnerSetUp	true	t
-license.cert	eyJsaWNlbnNlS2V5IjoiLS0tLS1CRUdJTiBMSUNFTlNFIEtFWS0tLS0tXG52UXVySzlvSytZQnBGdkV5K3dST0Y4dmJTSno4RDcwYlkxc0c4WDFiQkZJeERkblpOUk5LbmlEaUZSbDVOR3ZFXG5KaHJmVjRodVMxWXpNaGJNRFM4SC9Sbkh1MVVRT2Q1cmJINVlsOGdRRWZEazc0RHRKeCtOU0xTdjVmSFIrYTNtXG5XU3l1K2VEckdOTW93Sk9RSmpzd3dZL1FmZWVKcmdqSHNVeHBCRnJhdmVEc0V4NUk2MWxvcWdWRGNxMFlLQngyXG4vL3gxQmduMXEyeUR3dFdJd3VPK0V6SElUYnY2TW91amtNbExJUnltSlMyb2pNYnFrUGFKQ1ZCWkxsWm94YWQ2XG52QXVRU0hWb3I5R0lDSnQxVG1ST3ZSSzE5Z1N4UmdyL2dIWVhNR1Q3Qll0dEVyNGJ3SWtPQThNUDdMVEE1Ni9jXG5hcmo5NGl0Q1ZZNHBmT3loMG44aGd3PT18fFUyRnNkR1ZrWDE4RDRpckhyay9JRURKMkhMYnFTSnlWcS9lNkx5XG40NzJ2SWptUS9QTUFiVWZYRDh0dDNxcEpXSldtU1kzSDVTTFJZUlc2QXZxd0p6djJCYUk2dFdLK3pYb0tNbVYrXG4ycUtTWjJGVG93bTlmME1ycitkem52MGVCNDhGdnNuUjh3MzF5MGRCNjcrdnlLbXNJbnRyeTM5NXc2cE45WDVkXG5YVUdzakFtT2t1SEw0NU00bGI2WDNObUc2amdTTVV5VDBhTng3RjlnajlVZFlBV3FYK2FBZk1rQktwcGk5Q0dLXG5oV0VLeDZOWmgwK0F4Zk5MRU84SU5lTmdnVzJ3bkJteVcvS3VSVWFkRUp5a1hhQkVSUmorNHZQTk5zNG1hTEU2XG5mdDlKU1JzUWpXSEs4d0FSOXlYeC84Tm5DMlhnUW5xbkp0U3AxRzdza0Z0ZE1HQVM5RGlKd3Fwb3lTVjlPditzXG43a0lZb2oxRy9TeFEzT2IwZFRGUlorSC9FVTFjdloxWFZIZXdMSS9lYzYzNGloUFJNZFh0QXowejVpTXFFYitsXG52dHVFd2U2cy93V01kNXU0T3N4amZRd0ZhMXhTN2gyU2pianlJNnlMVGl1bDNYVDZlWGpQekpVREt2UUZEMW1nXG5vZnpKcVNpWGIxaHIzb21rZmJ4Y2RpRjRvN2xmRThtVUZlem1YWEllU1hvVHRvb1AyZFdKcld6dVdVSnJrTjQvXG5vWXROWEE4MGhEWmJxbDJqU3JDdlBHTk1GM2NNaUdTMllwSlNTTUt5R2RDME9ubkladk9tamMwa2Q3K0tnRmdQXG5QTlNaRkI0Z2s1MFNuK1QxRm54OXB1cm9Vc3lOMkk4d2wwWkg4cVFoUVpGa0UybE96djVEcHR5aHlLd2thSVl3XG44R05sTlI2Q2p2Ym5jVmRwaTFJeUMzODBYY2dnYVBVVjRSRXFmOENGQm1GNXV2d0czMy81QWNzTVdEL28rZXk3XG5XVXNZNUl5bjNaTlkyUjMxYk1oR0hWaHhXejlPR08vUW5FU01lMDlvVU1OdUF4YnJaRmN0bkh2MUcrUnpYOGhxXG5XUHg5aXFselZuNFg0Q29MempHUGJod2ZaK2RQL2lleXQ4TVBvTlFFZnp0enRaMTVhV0p2MEo0c1pnQkU1RVJoXG5iTVdUeU5NTDlCRUQyenFHNjJCY3ZnNEthbzVtdlBFdEtGN21nMDhOU0xDcUs3VmVKd3grb2Zub2tBNDFqbTBrXG5lNmZ0bjIweGRObGhoOS9sV2hKSjJSRGtwZ3FwRUlHQ0NPbEJKR1V6eWhZeTR1bTRFQVQxdFFOamNFWHpoWDRyXG5NNUwvUVdybVlHa09UdldwUWdQYjl0QUZBOVRSSjkvcmxYM0RyUUVYVDdoVzVNeWJxVVR3Y0g3TVVCeVp3SUowXG5VaFRpMU1DN2ZBNXJ1cGNxTEwxS0hwZVB0MndwZEdON2doWlg5a1FTQVZMNTV4bWZEcGhvQjU0aERkMUJ0eHFXXG5tT3RUNG1kTFFzOFBkbXFUQTl2aEU2MVJYRVJiaXRNRkFrOGg5bkp5dTJRVWVyMU55cjhhazNkb3lnMHFMQnJpXG45d0ZUbFVqZ0tJU0FkRnI4YUg3cUIxOEVhUmZKMFdndDFpd1hyY0JvN1J3Q3NPcnlCcDA3MFh5enFpVmdvVXNzXG5TeFZBQzR2VXFoMWFPWmtLVkEwN0YxTTFsci9EYmhFWW5IeUova2hsdS9YWlR1dFBxV0FCRk5ZMFBTdkNaV2VDXG4vdDhncEgxQUVoZFJ0VDR4QTZOb0o5Q1AvSmMwSDdZSWhxR1FEVm8xY29WaEVQb2dYZXNDdjBwVkpMdEdqSU5vXG5tTXVyM2Z3VHFydHdRUUorZVBJZXg1Ym5scWlYVlk2cGVkY0RRZWhPWmh2U2kybTUyUVlwTGc1U1hBRGtqalpYXG5ZamZOVGhPUEVwM3k0eXdtS2tnNDA3MGJTWWdwbWJvWG1kY3EwNlYwQktzcFAxQzlJZHZoeDNveFM1WlRlWE12XG5PMXhuVXZNS2N4dzd4dEhRUnpTRVZyM1lSVFRYU2x1SVJtUWtkMUFQeTMzR1ZKUHEzSCtkdnpaZFlyT2V6ZUw0XG5MZjVVZFJQQW5wT0Qrc0NHR29JU3k5NXAvMm5iTnFiMlJpSHlyZGFDRjJiMnFyWVdyVmVRK2VueXNiZXRUSml3XG5DeTVuSjYxRWQ0bHQ5THF2L28vaXBHRldJS2dLNnpwUkFiQUFpMWxaTzhXWStWTk9Id2NjSG1rcW9OeHBPQjlUXG4zQktLWEZESnBzZ1RXZzVJanVJUkV6MHRQVFN5dHQwa0JBU25YYTRGWDJqNmF5WmNZaDJzeXZ2dGxSWVVRMC9WXG42dzRQbmpta3NDekpVSXh3dzBQejQrdFNmRFdHQnpWRHZwUzluTmZBYnBIMUduSS9xSXZSSmxMbUpabXhLcktCXG5rMTZCajJrWWRjQmJFZXpLUzhwdmt2eThrbjF5ako0bDY1bVBRUTR5RTF3VEM3UjRUaERIK2NiY3pOckN1bVY5XG44YWl3dysxT2RidkxHT1pxcVVoaDZHYWJVVUtlNm1mZjZQWmk1bWw5M3RWTjlGVlNCQ0ZhdGVZeWx6WUorQmpHXG5VN3p5MXRlc1l0K3AwZnhueWR5elFvNXJPOUFCZEpjNm1sS3VRY2habnFWb3R5dG02cWltZHpjVUVqT0FhVnU0XG5UdlhNb0twSXgzSk14S1d4NEdDWjVpeE9yWnVoaEVkTndacFZoN09rcUVGa3FuVXNvN3Fhb2I1SjE1emVlek9uXG4xMWpPajJNVXhCQmJPSUpqejJzeThKVzdKTSszZnYvV2JNd3ZWUU4wczB2bWxlMzVGekJLcWlsRnFqd2RRVTNvXG42RXgzQmRkUmdyR0xDM3Rtd3dpRjVLcHU0b2J2dis5VGozZjRnRDRBaElUS1ZaTHZIRmtzM3RMV0doQXNLWFAzXG51aUEzd25BYXZuQWJBUGhMeE9XT3laUHNIYU4vZjRvdDczYnpTdkZsaW45ZVp3MFAybS83clF0RHFtd1VwNzlmXG5YaEM4eHprUlMya1hDU3ZLZ0Z0dCsrVUJXVGJLR0FybEduWEEzYVo5M3JyZEU0RkE9PXx8VkZyTDcwVzYvWWxwXG5VazR5bDR1MU1ZV0J4L0pvRjdURWNtUDRPSW1CK2FmOE1uSGdYMU9oRTdXQXB3M2dDSlArQWcxNlNrVE1UM2lLXG5oaEgzb1lvVW5UUXNkcEhvcTQvcHRNZWZRem5nbDhzcnBwYlgwTERXeGpOeEdUOGpmZkgrQ3dVUWNPc25oRzVUXG5sTEFkZHhBcVN6UUN0QVcvUGlOei9oOHB5T2gvVFpmUys0STM2MjZCQTRiR1kyQmVBczZwbHlpckhvWENpWHBXXG5JMEtRc0h1ZjAyamh2V0g5Zlc2NXlpUnB3U3NObXhqN0ppc0txTElWREtacUovd3pnL0xnT1k2UU0vTzd2bHRZXG5jYko0WG9KNE1QSDk1NXFmRkQrbWdKR1NaME80NjBLUUx0OHo0NmRGUFMzQ2xDVHB1bW5BMGpRU0E4UHlySzFIXG4vbDMvTTd1citnPT1cbi0tLS0tRU5EIExJQ0VOU0UgS0VZLS0tLS0iLCJ4NTA5IjoiLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tXG5NSUlFRERDQ0FmUUNDUUNxZzJvRFQ4MHh3akFOQmdrcWhraUc5dzBCQVFVRkFEQklNUXN3Q1FZRFZRUUdFd0pFXG5SVEVQTUEwR0ExVUVDQXdHUW1WeWJHbHVNUTh3RFFZRFZRUUhEQVpDWlhKc2FXNHhGekFWQmdOVkJBTU1EbXhwXG5ZMlZ1YzJVdWJqaHVMbWx2TUI0WERUSXlNRFl5TkRBME1UQTBNRm9YRFRJek1EWXlOREEwTVRBME1Gb3dTREVMXG5NQWtHQTFVRUJoTUNSRVV4RHpBTkJnTlZCQWdNQmtKbGNteHBiakVQTUEwR0ExVUVCd3dHUW1WeWJHbHVNUmN3XG5GUVlEVlFRRERBNXNhV05sYm5ObExtNDRiaTVwYnpDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDXG5BUW9DZ2dFQkFNQk0wNVhCNDRnNXhmbUNMd2RwVVR3QVQ4K0NCa3lMS0ZzZXprRDVLLzZXaGFYL1hyc2QvUWQwXG4yMEo3d2w1V2RIVTRjVkJtRlJqVndWemtsQ0syeVlKaThtang4c1hzR3E5UTFsYlVlTUtmVjlkc2dmdWhubEFTXG50blFaZ2x1Z09uRjJGZ1JoWGIvakswdHhUb2FvK2JORTZyNGdJRXpwa3RITEJUWXZ2aXVKbXJlZjdXYlBSdDRJXG5uZDlEN2xoeWJlYnloVjdrdXpqUUEvcFBLSFRGczhNVEhaOGhZVXhSeXJwbTMrTVl6UUQrYmpBMlUxRkljdGFVXG53UVhZV2FON3QydVR3Q3Q5ekFLc21ZL1dlT2J2bDNUWk41T05MQXp5V0dDdWxtNWN3S1IzeGJsQlp6WG5CNmdzXG5Pbk4yT0FkU3RjelRWQ3ljbThwY0ZVcnl0S1NLa0dFQ0F3RUFBVEFOQmdrcWhraUc5dzBCQVFVRkFBT0NBZ0VBXG5sSjAxd2NuMXZqWFhDSHVvaTdSMERKMWxseDErZGFmcXlFcVBBMjdKdStMWG1WVkdYUW9yUzFiOHhqVXFVa2NaXG5UQndiV0ZPNXo1ZFptTnZuYnlqYXptKzZvT2cwUE1hWXhoNlRGd3NJMlBPYmM3YkZ2MmVheXdQdC8xQ3BuYzQwXG5xVU1oZnZSeC9HQ1pQQ1d6My8yUlBKV1g5alFEU0hYQ1hxOEJXK0kvM2N1TERaeVkzZkVZQkIwcDNEdlZtYWQ2XG42V0hRYVVyaU4wL0xxeVNPcC9MWmdsbC90MDI5Z1dWdDA1WmliR29LK2NWaFpFY3NMY1VJaHJqMnVGR0ZkM0ltXG5KTGcxSktKN2pLU0JVUU9kSU1EdnNGVUY3WWRNdk11ckNZQTJzT05OOENaK0k1eFFWMUtTOWV2R0hNNWZtd2dTXG5PUEZ2UHp0RENpMC8xdVc5dE9nSHBvcnVvZGFjdCtFWk5rQVRYQ3ZaaXUydy9xdEtSSkY0VTRJVEVtNWFXMGt3XG42enVDOHh5SWt0N3ZoZHM0OFV1UlNHSDlqSnJBZW1sRWl6dEdJTGhHRHF6UUdZYmxoVVFGR01iQmI3amhlTHlDXG5MSjFXT0c2MkYxc3B4Q0tCekVXNXg2cFIxelQxbWhFZ2Q0TWtMYTZ6UFRwYWNyZDk1QWd4YUdLRUxhMVJXU0ZwXG5NdmRoR2s0TnY3aG5iOHIrQnVNUkM2aWVkUE1DelhxL001MGNOOEFnOGJ3K0oxYUZvKzBFSzJoV0phN2tpRStzXG45R3ZGalNkekNGbFVQaEtra1Vaa1NvNWFPdGNRcTdKdTZrV0JoTG9GWUtncHJscDFRVkIwc0daQTZvNkR0cWphXG5HNy9SazZ2YmFZOHdzTllLMnpCWFRUOG5laDVab1JaL1BKTFV0RUV0YzdZPVxuLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLSJ9	f
+license.cert	eyJsaWNlbnNlS2V5IjoiLS0tLS1CRUdJTiBMSUNFTlNFIEtFWS0tLS0tXG5YQXdLRVNibDRFVnVZUEQxS29uc0dVWW40YlBQMGoyeWlBYkJGaEZ5Qkw1UkgzUVpyQkc5dm56RlVCdnptYkJ5XG5OOXhScGxxbzliV3dhellPRGRJWGhGZkJyN2dKSGtJOVZIcU1hWUpVQnRVT0NKZXZXcVRDOTY1QWVWOFJZdjNQXG5JTW5XMkFCSFZSc0tVdE9kZEloVDdUelZUT0paQ2diYVB1bWZlbm5LdlhPenNrTUtsYVA5c0NPYUwyT2VIQXN5XG5jUStyY2pkTEQ4a3R4Y29LSmJyOURYUlZ1WDVOa2FRTGNGenY5bk9NMkdqU0sxM3JjaWU2b0hUaGpxQUIxS2VKXG5SMlArbXprNzdpeDBXUFowazBZazBMeXcxTmpRbkFpb1k1VVl1WjNscENwRHBZVHJhMVQvL3RaWGtuOFljeWM5XG5UMVZIaCtXNjEvV1RkbFlxUUo1VGFRPT18fFUyRnNkR1ZrWDErMlMwSVBaVUd5UEhSbnBEQUVEQk1INHdSM0g2XG56YUJyVUVmQXNoTktxdk50US9RbDhSbVd6MHRHQ0JadDdaamUrcGFScW9ZWExObExCbGg2ZnRwcDFETDVIQjU5XG52V0lkWUhXL3N3am9OOUMveWxYOUIrU0grUkh5cUE3dHNOL29ybi9jRFltNEpWVGhrSEIxUCtCSEVwWHdaTFN2XG4rYW5QUklVYnkwVGtDdnE1c1cwN0F5Vm9LVHpsUTNiNjVuSGQ0Wkd3citEWXkzZU5aMlBLWnRnZjRSYlMxMnplXG5neWdXZEUzOUNKUXpSOEpiem9QSFB2dkpZMnQwWVNSdFh4UTFCTjkwWmlCN3loa1M1YWVrdEI4N1BMUE1pQmdBXG5TaGZwYkducENWU3pydTd3Q3VuMDcwWTJsUmdRU2E1Ny8vVlJpZHFvK3l6QndVeXNvK21sa2hyMlZFTjZZemxUXG5oVzJjM1hjZ3V0alVNQXYyc1o0MnRlVE1ibHpTMndVb3NEZ0xhNnNLblQyR2pzOVJUMUdXcWZLcDN6Z2wrd1RCXG5vVlpxbGFZL0tKT2drdllScXQxaWUyZ0xqQlBPK0VMRjBjTE5zYldkWTdsTDBFaVBMT2RiZXZXdmZpbXh2S1JjXG5mYjFaMTJ4cks4OUpjLy9LTG5nZTNlUHQ4NjBSWHRsWFJTeWJWV1dyWFAwMUU0bVh3NWNLWjJUaXNIUjlsQkpZXG5CQ0FCU1JBNmppRzRlOW5CUGQxR2trenZHMWpNZzllVGNpY3hGZmF4K1lEOWVsanlBZzZaeWtTajIrcHVJczUvXG5ZVDBybHU5K0wrMWFIc0czTjR6WTQ5TzJuSTROVnJXQWlEcFo3MVVYcWkyb3ZrdmxwekNWVFB6WmIwMGhYRXFXXG5GVDJnUU02Z29TYmppSURJK3ZUend3T3BJREx3SlM0N2FqM1RIVG1nTDhkdDdQMGpkRit4eUhNQmNZcHNacHpkXG5ZY0JQS0haTmc4ck96cENrMnBOMGcwb1M4THZXNE0yWWRrRDUyaWk5L0F1WS80Y0p3WGY0ajVjMG5TRzVJUjBNXG5IN0lIQzByNU9mTVR5N2NEY0tEd2tPS3lKMzV1WkdxK2lUeXFuRmJXVU5rcEsrMXU5UkZlTmQ3YnJTZUJJOUwzXG42NkdiRHFTYUVnQ3QzT0xDRkFvOWxTdWt2WVFqUWZJVDlzS1FnU0dsUkczbHdxMzZQVkZBVDUyVTRlQVBOdFpqXG5obnJBTi9IdWF4cy9VczJiWVZkSlNXVjhtSWpkcEdFTEFIVGpnREUzSlhKRWdLWmpBcm5XT1MrTEdyemtsanorXG5FNVVON3J2NUdUaWF2WkJTSmRwQXlvTE9LeDdycUsvRGhCMGVDYjRHWVZmeHcxa2JjY3g5ZUFPNm9jWnZMRTJEXG5abVY3V0dKRW9tbDdHRTIvS3VYWEV3VVFZcFRlQ2lCNWRPMHZkWmZ2N3ppUC81alBwaHhCZTB5SEdlV1ZmdEtMXG5DSm52SWFXdThpUm9qNFg2OUJzdmdsclJ4a2w4TEdiaWlwQjBveGdRVDNQeGtJWkRQWWVCVzA2OS8vcE9vejVoXG5vK2dIczlHM3dqeGZxa1pSTGRhUE9YdVpoTlZNVnU4Zjl4eFBQb3JaeHhiOTlJK3B0NENJM3A0eHZnbUtaN3hKXG4zcFNGQlhvOHVwaEpDY1ErYjArNjFMWnNlK04zT3VRSXJ2SjliaXJ0Mk83UzdFcEg1cEhEVGp1K3JZMDhhVjN1XG5CM0JhbnpLY0dieXNmanlHdmI1RVNLL2U2OWxCQWpISUo5WXhvS0xWMU5VaGtaYXJwT0lndEhGU1Z4SWJkOEd1XG5IY2tzNkN5RzdqWnVuaGNwdDk2dXlPSzNsNUJzR2t0MmU2V2w1RWhrcVJuWGxQZkNjZnBwT1FiVnNiaHBRMWxxXG56TFlsZkhGT2Jxc0RVcVh3L0tXN2JjSXhZMDZWaTJSamZCRWlLMTVraVBPWURYUlpINS80WmcxeG5ickQ4RS9JXG5WcmtzNllLUHM1bmY3amptSW9Ta3dDblZVakhDbmIySHRKdUEyTGViMVZ4amdnSVdwUVBoY0VhZnJUNUN2ODVZXG5YTWFEbzVwNUpiYlhvdU1Lc2hHRXREcGgxay9DWW5Ma0I5ZVdTbm80RDN3alJpNFJYYkNxdHF0eU40ZDlnc1JZXG5OSVkwdjdUYWxoaGFPWFZ1VDVhRmxZV0pSOGZlVzN1aDZmTWtabTlrdHpKSXRRNmlkb3llUDdyemZ1bXhodXVVXG42dU5RSVpoRnU5R0p0dEx1V01NcEEzZkcvbGZzTWY3bFhaYmNRS0JXTitMSWM0bU8vVlNXMytQNWdWZkhOZ3lVXG5YRk5iYStRYTFWTThyQTRoSjhvNTJUUVhXSXdFV3djbGFWQTluYWdFSEI5K01sUHpMV09iQWJ6Y3grM1NEK1lQXG5STDUybEZIKzhZM2JIZDNha25pZE5IVEF2RmZDNTZtZTZQcHhZbnBHbWJCaFFLSzdGTVhhcGlWWFVZczJzVjNQXG5sREh2YTZCZFRrT24wa3hDd3UxZkxGRUl4T092cGh4ejNTYjFQK3VMNjh1MVg2ZTJ4blZpVE5qV3VHV01XSElPXG54bURuVkw2cVVVcU9kUURyUmFmTWxuN2gzMmZPazdSb3B3MzhCUTlhTHplQm0zbUFRcWV5bWd5cWhhVUIxRGFpXG5yT0lqQ1NaU1E2eXJwNS8yUWFxZU9EbUczdTlRRVlNRlVBa29zTS9UQWo3K2JxRWJNU1VQYi8xZXJkSHZqdmJwXG5iQTlubzZuTFVCb0JBRlZKUllvMjFIa0NvemRSTHdiOWtEWHpFTTBURTNFT0pyNUNBZzBLRDlOV2h5VWh6UkpxXG42dkl1UXNham85RXFCb090QjlmNkViM1FpcFNmR2UzTExYcVhYTnpQbCtJRzgxeXFRTGJDcndqTFY2K2cxZy9UXG43TjVuS0FvUGp2WDQ2dHJ2NmtIVTBhT0ltdndoNS9tQTBXRjVmTi8zZVlsTU41NzZ6K1dIWVk1VXBjemVwbFB3XG5nM0o1TXNWY3hONWQ5TTVYbmFzZ3NzaTNnNGE0aVgzcjdrNSsrQ2liTGtmT1JJRkE9PXx8VXJSSjB0NWpUd045XG5URlpZc0Qxc0dFMGdsRmNiM1A5N1owM1BzckxPMnJRQ0d4cmNWNHRqQkJMeEZHMG5zRDlnSjNEQVBudWZxQzByXG5mUDhxVUsxekEweDdQZkgzNWpPSzdaM0VBODIwWmZkM29WaXN0YWlyb3VzMStsTlJNMURNZmdaOWdSMFNsRThUXG52UTY0M2xDM21tR0cyd1BneVB3SmQ4bm14SFAvY0xkc3dXM25QcFdWeHM5TnZ1dk9QWWVKU011MEgzbWN1WVlSXG5Jd2hPc09BL0RYclNWUVgwMU4vdXpyKzNJVjNwMlluaW9IV3o1YVlqVXlUazRpb25NOE1WTzRpbmpnVlhGblVBXG5nZ0htYlR3cTl3aHZBS3c5a1JzMElvMWM4c0RINXRkaVdGZS85MUZxb3czYm92Qm0rcjFjNllPYzZmaTMyV1Z2XG5RbVA4d055NDZRPT1cbi0tLS0tRU5EIExJQ0VOU0UgS0VZLS0tLS0iLCJ4NTA5IjoiLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tXG5NSUlFRERDQ0FmUUNDUUNxZzJvRFQ4MHh3akFOQmdrcWhraUc5dzBCQVFVRkFEQklNUXN3Q1FZRFZRUUdFd0pFXG5SVEVQTUEwR0ExVUVDQXdHUW1WeWJHbHVNUTh3RFFZRFZRUUhEQVpDWlhKc2FXNHhGekFWQmdOVkJBTU1EbXhwXG5ZMlZ1YzJVdWJqaHVMbWx2TUI0WERUSXlNRFl5TkRBME1UQTBNRm9YRFRJek1EWXlOREEwTVRBME1Gb3dTREVMXG5NQWtHQTFVRUJoTUNSRVV4RHpBTkJnTlZCQWdNQmtKbGNteHBiakVQTUEwR0ExVUVCd3dHUW1WeWJHbHVNUmN3XG5GUVlEVlFRRERBNXNhV05sYm5ObExtNDRiaTVwYnpDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDXG5BUW9DZ2dFQkFNQk0wNVhCNDRnNXhmbUNMd2RwVVR3QVQ4K0NCa3lMS0ZzZXprRDVLLzZXaGFYL1hyc2QvUWQwXG4yMEo3d2w1V2RIVTRjVkJtRlJqVndWemtsQ0syeVlKaThtang4c1hzR3E5UTFsYlVlTUtmVjlkc2dmdWhubEFTXG50blFaZ2x1Z09uRjJGZ1JoWGIvakswdHhUb2FvK2JORTZyNGdJRXpwa3RITEJUWXZ2aXVKbXJlZjdXYlBSdDRJXG5uZDlEN2xoeWJlYnloVjdrdXpqUUEvcFBLSFRGczhNVEhaOGhZVXhSeXJwbTMrTVl6UUQrYmpBMlUxRkljdGFVXG53UVhZV2FON3QydVR3Q3Q5ekFLc21ZL1dlT2J2bDNUWk41T05MQXp5V0dDdWxtNWN3S1IzeGJsQlp6WG5CNmdzXG5Pbk4yT0FkU3RjelRWQ3ljbThwY0ZVcnl0S1NLa0dFQ0F3RUFBVEFOQmdrcWhraUc5dzBCQVFVRkFBT0NBZ0VBXG5sSjAxd2NuMXZqWFhDSHVvaTdSMERKMWxseDErZGFmcXlFcVBBMjdKdStMWG1WVkdYUW9yUzFiOHhqVXFVa2NaXG5UQndiV0ZPNXo1ZFptTnZuYnlqYXptKzZvT2cwUE1hWXhoNlRGd3NJMlBPYmM3YkZ2MmVheXdQdC8xQ3BuYzQwXG5xVU1oZnZSeC9HQ1pQQ1d6My8yUlBKV1g5alFEU0hYQ1hxOEJXK0kvM2N1TERaeVkzZkVZQkIwcDNEdlZtYWQ2XG42V0hRYVVyaU4wL0xxeVNPcC9MWmdsbC90MDI5Z1dWdDA1WmliR29LK2NWaFpFY3NMY1VJaHJqMnVGR0ZkM0ltXG5KTGcxSktKN2pLU0JVUU9kSU1EdnNGVUY3WWRNdk11ckNZQTJzT05OOENaK0k1eFFWMUtTOWV2R0hNNWZtd2dTXG5PUEZ2UHp0RENpMC8xdVc5dE9nSHBvcnVvZGFjdCtFWk5rQVRYQ3ZaaXUydy9xdEtSSkY0VTRJVEVtNWFXMGt3XG42enVDOHh5SWt0N3ZoZHM0OFV1UlNHSDlqSnJBZW1sRWl6dEdJTGhHRHF6UUdZYmxoVVFGR01iQmI3amhlTHlDXG5MSjFXT0c2MkYxc3B4Q0tCekVXNXg2cFIxelQxbWhFZ2Q0TWtMYTZ6UFRwYWNyZDk1QWd4YUdLRUxhMVJXU0ZwXG5NdmRoR2s0TnY3aG5iOHIrQnVNUkM2aWVkUE1DelhxL001MGNOOEFnOGJ3K0oxYUZvKzBFSzJoV0phN2tpRStzXG45R3ZGalNkekNGbFVQaEtra1Vaa1NvNWFPdGNRcTdKdTZrV0JoTG9GWUtncHJscDFRVkIwc0daQTZvNkR0cWphXG5HNy9SazZ2YmFZOHdzTllLMnpCWFRUOG5laDVab1JaL1BKTFV0RUV0YzdZPVxuLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLSJ9	f
 \.
 
 
@@ -1562,7 +1606,7 @@ COPY "public"."test_case_execution" ("id", "testRunId", "executionId", "status",
 -- Data for Name: user_api_keys; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY "public"."user_api_keys" ("id", "userId", "label", "apiKey", "createdAt", "updatedAt", "scopes") FROM stdin;
+COPY "public"."user_api_keys" ("id", "userId", "label", "apiKey", "createdAt", "updatedAt", "scopes", "audience") FROM stdin;
 \.
 
 
@@ -1570,7 +1614,7 @@ COPY "public"."user_api_keys" ("id", "userId", "label", "apiKey", "createdAt", "
 -- Data for Name: variables; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY "public"."variables" ("key", "type", "value", "id") FROM stdin;
+COPY "public"."variables" ("key", "type", "value", "id", "projectId") FROM stdin;
 \.
 
 
@@ -1652,7 +1696,15 @@ COPY "public"."workflows_tags" ("workflowId", "tagId") FROM stdin;
 -- Data for Name: buckets; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
 --
 
-COPY "storage"."buckets" ("id", "name", "owner", "created_at", "updated_at", "public", "avif_autodetection", "file_size_limit", "allowed_mime_types", "owner_id") FROM stdin;
+COPY "storage"."buckets" ("id", "name", "owner", "created_at", "updated_at", "public", "avif_autodetection", "file_size_limit", "allowed_mime_types", "owner_id", "type") FROM stdin;
+\.
+
+
+--
+-- Data for Name: buckets_analytics; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
+--
+
+COPY "storage"."buckets_analytics" ("id", "type", "format", "created_at", "updated_at") FROM stdin;
 \.
 
 
@@ -1660,7 +1712,15 @@ COPY "storage"."buckets" ("id", "name", "owner", "created_at", "updated_at", "pu
 -- Data for Name: objects; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
 --
 
-COPY "storage"."objects" ("id", "bucket_id", "name", "owner", "created_at", "updated_at", "last_accessed_at", "metadata", "version", "owner_id", "user_metadata") FROM stdin;
+COPY "storage"."objects" ("id", "bucket_id", "name", "owner", "created_at", "updated_at", "last_accessed_at", "metadata", "version", "owner_id", "user_metadata", "level") FROM stdin;
+\.
+
+
+--
+-- Data for Name: prefixes; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
+--
+
+COPY "storage"."prefixes" ("bucket_id", "name", "created_at", "updated_at") FROM stdin;
 \.
 
 
@@ -1740,13 +1800,13 @@ SELECT pg_catalog.setval('"public"."insights_raw_id_seq"', 420, true);
 -- Name: migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('"public"."migrations_id_seq"', 98, true);
+SELECT pg_catalog.setval('"public"."migrations_id_seq"', 101, true);
 
 
 --
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict 5OPnKRIkFNs32yg1YhmgpB6TfZ1NPTl9hZmOtOWghP9OlJ3ehlp4uEWbCTH3QzB
+-- \unrestrict fikXhYTpKQAQCZZ6YzgctcfeES5jZBgbTkwMm1u7FKudzLu8GdgqWRSInk1HzMe
 
 RESET ALL;
