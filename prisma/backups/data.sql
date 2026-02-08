@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict G5I4Wnyki6urbsKfV35vupHAatBfJNOL94qxK4ILQcd3QbmelJ4qoZJIWHeXKtX
+-- \restrict bcZXY3vviQV6X3Ed2YiXKD7IobpxycABiybGIaq1By0KW5JGOKW4TZdhIumrVJB
 
 -- Dumped from database version 17.4
 -- Dumped by pg_dump version 17.6
@@ -1718,6 +1718,6 @@ SELECT pg_catalog.setval('"public"."workflow_publish_history_id_seq"', 1, true);
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict G5I4Wnyki6urbsKfV35vupHAatBfJNOL94qxK4ILQcd3QbmelJ4qoZJIWHeXKtX
+-- \unrestrict bcZXY3vviQV6X3Ed2YiXKD7IobpxycABiybGIaq1By0KW5JGOKW4TZdhIumrVJB
 
 RESET ALL;
