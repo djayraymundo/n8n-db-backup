@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict CZpgh7VBerJIko9QmwYWPV1f1kyth6jkcjatmP8kDEDqb8av77uxuhfIGlqoCcp
+-- \restrict yx2hbFR1K8Eybd8fWcOG0XYlp6oTpB3PydVG2PfxIhjQ5Q0svgr2tastRnbjqTv
 
 -- Dumped from database version 17.4
 -- Dumped by pg_dump version 17.11
@@ -1900,7 +1900,7 @@ COPY "public"."workflows_tags" ("workflowId", "tagId") FROM stdin;
 -- Data for Name: buckets; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
 --
 
-COPY "storage"."buckets" ("id", "name", "owner", "created_at", "updated_at", "public", "avif_autodetection", "file_size_limit", "allowed_mime_types", "owner_id", "type") FROM stdin;
+COPY "storage"."buckets" ("id", "name", "owner", "created_at", "updated_at", "public", "avif_autodetection", "file_size_limit", "allowed_mime_types", "owner_id", "type", "versioning_status", "lifecycle_configuration", "lifecycle_configuration_generation") FROM stdin;
 \.
 
 
@@ -1908,7 +1908,15 @@ COPY "storage"."buckets" ("id", "name", "owner", "created_at", "updated_at", "pu
 -- Data for Name: buckets_analytics; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
 --
 
-COPY "storage"."buckets_analytics" ("id", "type", "format", "created_at", "updated_at") FROM stdin;
+COPY "storage"."buckets_analytics" ("name", "type", "format", "created_at", "updated_at", "id", "deleted_at") FROM stdin;
+\.
+
+
+--
+-- Data for Name: buckets_vectors; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
+--
+
+COPY "storage"."buckets_vectors" ("id", "type", "created_at", "updated_at") FROM stdin;
 \.
 
 
@@ -1916,15 +1924,7 @@ COPY "storage"."buckets_analytics" ("id", "type", "format", "created_at", "updat
 -- Data for Name: objects; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
 --
 
-COPY "storage"."objects" ("id", "bucket_id", "name", "owner", "created_at", "updated_at", "last_accessed_at", "metadata", "version", "owner_id", "user_metadata", "level") FROM stdin;
-\.
-
-
---
--- Data for Name: prefixes; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
---
-
-COPY "storage"."prefixes" ("bucket_id", "name", "created_at", "updated_at") FROM stdin;
+COPY "storage"."objects" ("id", "bucket_id", "name", "owner", "created_at", "updated_at", "last_accessed_at", "metadata", "version", "owner_id", "user_metadata", "archived_at", "is_delete_marker", "is_versioned") FROM stdin;
 \.
 
 
@@ -1932,7 +1932,7 @@ COPY "storage"."prefixes" ("bucket_id", "name", "created_at", "updated_at") FROM
 -- Data for Name: s3_multipart_uploads; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
 --
 
-COPY "storage"."s3_multipart_uploads" ("id", "in_progress_size", "upload_signature", "bucket_id", "key", "version", "owner_id", "created_at", "user_metadata") FROM stdin;
+COPY "storage"."s3_multipart_uploads" ("id", "in_progress_size", "upload_signature", "bucket_id", "key", "version", "owner_id", "created_at", "user_metadata", "metadata") FROM stdin;
 \.
 
 
@@ -1941,6 +1941,14 @@ COPY "storage"."s3_multipart_uploads" ("id", "in_progress_size", "upload_signatu
 --
 
 COPY "storage"."s3_multipart_uploads_parts" ("id", "upload_id", "size", "part_number", "bucket_id", "key", "etag", "owner_id", "version", "created_at") FROM stdin;
+\.
+
+
+--
+-- Data for Name: vector_indexes; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
+--
+
+COPY "storage"."vector_indexes" ("id", "name", "bucket_id", "data_type", "dimension", "distance_metric", "metadata_configuration", "created_at", "updated_at") FROM stdin;
 \.
 
 
@@ -2046,6 +2054,6 @@ SELECT pg_catalog.setval('"public"."workflow_statistics_id_seq"', 31, true);
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict CZpgh7VBerJIko9QmwYWPV1f1kyth6jkcjatmP8kDEDqb8av77uxuhfIGlqoCcp
+-- \unrestrict yx2hbFR1K8Eybd8fWcOG0XYlp6oTpB3PydVG2PfxIhjQ5Q0svgr2tastRnbjqTv
 
 RESET ALL;
