@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict Ec7kdaagDemNeK4na3ppBnnNiIhoafzj9oVDvfzjrXymvvPXT3WGgsvo0EkmDO2
+-- \restrict mnR0mGEtl1j0OmqYipXahrQZyMDL9UPavOq8RE5dLmfmkPyo8Pd7ddZMwXNfACX
 
 -- Dumped from database version 17.4
 -- Dumped by pg_dump version 17.12
@@ -1905,6 +1905,14 @@ COPY "storage"."buckets" ("id", "name", "owner", "created_at", "updated_at", "pu
 
 
 --
+-- Data for Name: bucket_lifecycle_states; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
+--
+
+COPY "storage"."bucket_lifecycle_states" ("bucket_id", "generation", "next_run_at", "claim_id", "claim_until", "continuation", "last_started_at", "last_completed_at", "last_success_at", "last_result", "failure_count", "last_error", "updated_at") FROM stdin;
+\.
+
+
+--
 -- Data for Name: buckets_analytics; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
 --
 
@@ -1917,6 +1925,14 @@ COPY "storage"."buckets_analytics" ("name", "type", "format", "created_at", "upd
 --
 
 COPY "storage"."buckets_vectors" ("id", "type", "created_at", "updated_at") FROM stdin;
+\.
+
+
+--
+-- Data for Name: lifecycle_abandoned_artifacts; Type: TABLE DATA; Schema: storage; Owner: supabase_storage_admin
+--
+
+COPY "storage"."lifecycle_abandoned_artifacts" ("bucket_id", "key", "name", "version", "attempted_at") FROM stdin;
 \.
 
 
@@ -2054,6 +2070,6 @@ SELECT pg_catalog.setval('"public"."workflow_statistics_id_seq"', 31, true);
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict Ec7kdaagDemNeK4na3ppBnnNiIhoafzj9oVDvfzjrXymvvPXT3WGgsvo0EkmDO2
+-- \unrestrict mnR0mGEtl1j0OmqYipXahrQZyMDL9UPavOq8RE5dLmfmkPyo8Pd7ddZMwXNfACX
 
 RESET ALL;
